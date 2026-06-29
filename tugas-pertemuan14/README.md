@@ -1,4 +1,4 @@
-# Tugas Pertemuan 9 - Pengenalan Framework Laravel MVC
+# Tugas Pertemuan 14 - AUTHENTICATION & TRANSAKSI PEMINJAMAN
 
 ---
 
@@ -7,50 +7,61 @@
 **Prodi:** Informatika  
 **Semester:** 4  
 **Mata Kuliah:** Pemrograman Web II  
-**Repository:** [https://github.com/isnaenikholifatun/-Tugas-Pertemuan-9-PENGENALAN-FRAMEWORK-LARAVEL-MVC]
+**Repository:** [https://github.com/isnaenikholifatun/PERTEMUAN14-AUTHENTICATION-TRANSAKSI-PEMINJAMAN/tree/main/tugas-pertemuan14]
+
+---
+## Tugas 1 - Fitur Pengembalian Buku 
+
+### 1. View Detail Transaksi dengan button `("Kembalikan Buku")`
+![Screenshot Tombol Kembalikan Buku ](screenshots/Tombol-KembalikanBuku.png)
+---
+### 2. Method `kembalikan()` di Controller (sudah ada template)
+### 3. Perhitugan Denda:
+* Denda Rp 5.000/hari
+* Hanya jika terlambat
+* Tampilkan total denda di detail
+![Screenshot Perhitungan Denda ](screenshots/denda.png)
+---
+### 4. Update Stok: Stok buku bertambah 1 saat dikembalikan
+![Screenshot Sebelum Dikembalikan](screenshots/stok_buku_dipinjam.png)
+### Setelah di kembalikan 
+![Screenshot Setelah Dikembalikan](screenshots/Alert_buku.png)
+![Screenshot Setelah Dikembalikan](screenshots/Stok_nambah.png)
 
 ---
 
-## Tugas 1 - Routing dan View Anggota
+## Tugas 2 - Laporan Transaksi
 
-### Route yang dibuat:
+### 1. Route yang dibuat: (`/transaksi/laporan`)
+### 2. Filter :
+* Range tanggal `(dari-sampai)`
+* Status `(Semua/Dipinjam/Dikembalikan)`
+* Anggota `(dropdown)`
+![Screenshot Filter ](screenshots/Filter-Dipinjam.png) 
+---
+### 3. Tampilan :
+* 1. Tabel transaksi
+* 2. Total transaksi
+* 3. Total denda
+![Screenshot Tampilan ](screenshots/Transaksi_Laporan.png) 
+---
+### 4. Export PDF : untuk export laporan ke PDF 
+![Screenshot Hasil Export PDF](screenshots/Export_PDF.png)
 
-| Method | URL | Keterangan |
-| :--- | :--- | :--- |
-| GET | `/anggota` | Daftar semua anggota |
-| GET | `/anggota/{id}` | Detail anggota |
+---
 
-### Screenshot :
-
-#### 1. Tampilan Daftar Anggota Perpustakaan (`/anggota`)
-![Screenshot Daftar Anggota](screenshots/tampilan-anggota.png)
-
-#### 2. Tampilan Detail Anggota Perpustakaan (`/anggota/{2}`)
-![Screenshot Detail Anggota](screenshots/detail-anggota.png)
-
-## Tugas 2 - Controller Kategori
-
-### Controller: `KategoriController`
-
-* `index()` - Menampilkan daftar kategori
-* `show($id)` - Menampilkan detail kategori + daftar buku
-* `search($keyword)` - Mencari kategori berdasarkan keyword
-
-### Route yang dibuat:
-
-| Method | URL | Controller | Keterangan |
-| :--- | :--- | :--- | :--- |
-| GET | `/kategori` | `KategoriController@index` | Daftar kategori |
-| GET | `/kategori/{id}` | `KategoriController@show` | Detail kategori |
-| GET | `/kategori/search/{keyword}` | `KategoriController@search` | Cari kategori |
-
-### Screenshot :
-
-#### 1. Tampilan Daftar Kategori Perpustakaan (`/kategori`)
-![Daftar Kategori](screenshots/tabel-kategori.png)
-
-#### 2. Detail Kategori Perpustakaan (`/kategori/{2}`)
-![Detail Kategori](screenshots/detail-kategori.png)
-
-#### 3. Hasil Search Buku (`/kategori/search/programming`)
-![Hasil Search Kategori](screenshots/search-kategori.png)
+## Tugas 3 - Notifikasi Terlambat
+### 1. Dashboard Widget :
+* 1. card (`Buku Terlambat`)
+* 2. Jumlah transaksi yang terlambat 
+* 3. List anggota yang terlambat 
+![Screenshot Dashboard](screenshots/Dashboard.jpeg)
+---
+### 2. Badge Terlambat :
+* 1. Di index transaksi, tambah badge `Terlambat` warna merah
+* 2. Tampilkan berapa hari terlambat
+![Screenshot Hasil Export PDF](screenshots/Terlambat_Badge.png)
+---
+### 3. Reminder :
+* Di detail transaksi, tampilkan warning jika sudah melewati tanggal kembali
+![Screenshot Perhitungan Denda ](screenshots/denda.png)
