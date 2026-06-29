@@ -60,7 +60,7 @@
 ### 2. Badge Terlambat :
 * 1. Di index transaksi, tambah badge `Terlambat` warna merah
 * 2. Tampilkan berapa hari terlambat
-![Screenshot Hasil Export PDF](screenshots/Terlambat_Badge.pngpng)
+![Screenshot Hasil Export PDF](screenshots/Terlambat_Badge.png)
 ---
 ### 3. Reminder :
 * Di detail transaksi, tampilkan warning jika sudah melewati tanggal kembali
